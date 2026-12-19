@@ -115,10 +115,15 @@ def graph(u, theme):
 
 if __name__ == "__main__":
     user = fetch()
+    readme = (ROOT / "README.md").read_text()
     for theme in THEMES:
-        (ROOT / f"card_{theme}.svg").write_text(card(user, theme))
-        (ROOT / f"graph_{theme}.svg").write_text(graph(user, theme))
-    # Penanda versi dari isi file, supaya browser tidak memakai gambar lama.
-    readme = ROOT / "README.md"
-    readme.write_text(re.sub(r"(\w+\.svg)(\?v=\w+)?",
-        lambda m: f"{m[1]}?v={hashlib.sha256((ROOT / m[1]).read_bytes()).hexdigest()[:8]}", readme.read_text()))
+        for kind, draw in (("card", card), ("graph", graph)):
+            svg = draw(user, theme)
+            # Nama file ikut isi. GitHub membuang ?v= saat redirect, jadi hanya
+            # nama baru yang membuat browser mengambil gambar baru.
+            name = f"{kind}_{theme}-{hashlib.sha256(svg.encode()).hexdigest()[:8]}.svg"
+            for old in ROOT.glob(f"{kind}_{theme}*.svg"):
+                old.unlink()
+            (ROOT / name).write_text(svg)
+            readme = re.sub(rf"{kind}_{theme}[-\w]*\.svg(\?v=\w+)?", name, readme)
+    (ROOT / "README.md").write_text(readme)
