@@ -1,0 +1,14 @@
+{
+  "username": "solareonk",
+  "timezone_offset_hours": 7,
+  "info": [
+    ["OS", "macOS"],
+    ["Uptime", "{uptime}"],
+    ["Editor", "VS Code"],
+    ["Languages", "C++, Python, TypeScript, Lua"]
+  ],
+  "contact": [
+    ["GitHub", "solareonk"],
+    ["X", "@solareonk"]
+  ]
+}
