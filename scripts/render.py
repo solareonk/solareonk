@@ -9,8 +9,8 @@ CFG = json.loads((ROOT / "config.json").read_text())
 TODAY = datetime.now(timezone(timedelta(hours=CFG["timezone_offset_hours"]))).date()
 W = 860
 THEMES = {
-    "dark": dict(bg="#0d1117", line="#30363d", text="#e6edf3", dim="#7d8590", accent="#ff5c6c", art="#e6edf3"),
-    "light": dict(bg="#ffffff", line="#d1d9e0", text="#1f2328", dim="#59636e", accent="#c4162f", art="#1f2328"),
+    "dark": dict(bg="#0d1117", line="#30363d", text="#e6edf3", dim="#7d8590", accent="#ffffff", bar="#8b949e", art="#e6edf3"),
+    "light": dict(bg="#ffffff", line="#d1d9e0", text="#1f2328", dim="#59636e", accent="#000000", bar="#8c959f", art="#1f2328"),
 }
 QUERY = """query($login:String!){user(login:$login){createdAt followers{totalCount}
  repositories(first:100,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC){totalCount nodes{stargazerCount}}
@@ -105,7 +105,7 @@ def graph(u, theme):
         x = 26 + i * step
         if n:
             bh = max(3, n / peak * full)
-            fill = t["accent"] if i == best else t["text"]
+            fill = t["accent"] if i == best else t["bar"]
             out.append(f'<rect x="{x + 3:.1f}" y="{base - bh:.1f}" width="{step - 6:.1f}" height="{bh:.1f}" rx="2" fill="{fill}"/>')
         if i + 1 in (1, 5, 10, 15, 20, 25, length) or i + 1 == TODAY.day:
             now = i + 1 == TODAY.day
