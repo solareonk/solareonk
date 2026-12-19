@@ -44,12 +44,13 @@ def wrap(h, t, label, body):
             f'{"".join(body)}</g></svg>\n')
 
 def card(u, theme):
-    t, h = THEMES[theme], 368
+    t, h = THEMES[theme], 384
     art = (ROOT / f"assets/portrait_{theme}.txt").read_text().rstrip("\n").split("\n")
-    cw, lh = 4.1, 8.2
-    top = (h - len(art) * lh) / 2 + 6
-    out = [text(22, top + i * lh, l, t["art"], 6.8, width=len(l) * cw) for i, l in enumerate(art) if l.strip()]
-    x0, x1, y = 428, W - 26, 46
+    cw, lh = 3.5, 7.0
+    top = (h - len(art) * lh) / 2 + 5.5
+    out = [text(38, top + i * lh, l, t["art"], 5.8, width=len(l) * cw) for i, l in enumerate(art) if l.strip()]
+    out.append(f'<circle cx="213" cy="{h / 2}" r="179" fill="none" stroke="{t["line"]}"/>')
+    x0, x1, y = 428, W - 26, 54
 
     def heading(s):
         out.append(text(x0, y, s, t["accent"], 14, weight=700, width=len(s) * 8.4))

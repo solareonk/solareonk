@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="card_dark-1cd24fea.svg">
-  <img alt="solareonk: GitHub profile card" src="card_light-d20a8b12.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="card_dark-d1b9ec0e.svg">
+  <img alt="solareonk: GitHub profile card" src="card_light-94a5e6ef.svg" width="100%">
 </picture>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="graph_dark-bdd37f3c.svg">
