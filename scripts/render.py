@@ -1,5 +1,5 @@
 """Buat kartu SVG profil dari config.json dan GitHub API. Hanya butuh Python standar."""
-import json, os, urllib.request
+import hashlib, json, os, re, urllib.request
 from datetime import date, datetime, timedelta, timezone
 from html import escape
 from pathlib import Path
@@ -118,3 +118,7 @@ if __name__ == "__main__":
     for theme in THEMES:
         (ROOT / f"card_{theme}.svg").write_text(card(user, theme))
         (ROOT / f"graph_{theme}.svg").write_text(graph(user, theme))
+    # Penanda versi dari isi file, supaya browser tidak memakai gambar lama.
+    readme = ROOT / "README.md"
+    readme.write_text(re.sub(r"(\w+\.svg)(\?v=\w+)?",
+        lambda m: f"{m[1]}?v={hashlib.sha256((ROOT / m[1]).read_bytes()).hexdigest()[:8]}", readme.read_text()))
